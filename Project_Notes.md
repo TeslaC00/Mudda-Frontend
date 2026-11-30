@@ -17,12 +17,6 @@
     - Action: Fix the endpoints objects and objects
     - Done when: App does not show any error and loads data as from API
 
-- [] Task#1
-    - Title: API endpoints cannot be accessed
-    - Observed: App unable to access when using correct API
-    - Action: Check and fix why backend endpoints not accessible
-    - Done when: When frontend can load and show data
-
 - [] Task#2
     - Title: Accessing private resources
     - Observed: App tries to access private resources with each request
@@ -117,3 +111,8 @@
     - Action: Fix the error and make frontend load properly for risky values
     - Done when: When frontend not crashes when feed data is inconsistent
 
+- [x] Task#1
+    - Title: API endpoints cannot be accessed
+    - Observed: App unable to access when using correct API
+    - Action: Check and fix why backend endpoints not accessible
+    - Done when: When frontend can load and show data

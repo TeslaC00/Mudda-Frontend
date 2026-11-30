@@ -1,34 +1,6 @@
-import { MuddaUserInfo, UserProvider } from "../context/user-context";
-import { ApiError } from "../lib/api-error";
-import { apiServer } from "../lib/api-server";
+import { UserProvider } from "../context/user-context";
 import LeftSidebar from "./_components/left-sidebar";
-
-async function getInitialUser(): Promise<MuddaUserInfo> {
-  // TODO: update with more user info
-  const guestUser: MuddaUserInfo = {
-    username: "GUEST",
-    profileImage: "/guest-avatar.svg",
-    role: "GUEST",
-  };
-
-  try {
-    const response = await apiServer.get<{ username: string }>(
-      "api/v1/account/me",
-    );
-    return {
-      username: response.username,
-      profileImage: "",
-      role: "CITIZEN",
-    };
-  } catch (error) {
-    if (error instanceof ApiError) {
-      if (error.status === 401) return guestUser;
-    }
-
-    console.error("Failed to fetch initial user", error);
-    return guestUser;
-  }
-}
+import { getInitialUser } from "./service";
 
 export default async function FeedLayout({
   children,

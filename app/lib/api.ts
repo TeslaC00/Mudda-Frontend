@@ -1,7 +1,8 @@
 import { ApiError } from "./api-error";
 
-export const BASE_URL =
-  process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8080/";
+export const CLIENT_API_URL =
+    process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8080/";
+export const SERVICE_API_URL = process.env.BACKEND_URL || "http://localhost:8080/";
 
 export type FetchOptions = {
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
@@ -27,7 +28,7 @@ export async function api<T>(
   });
 
   if (!response.ok) {
-    const body = response.json();
+    const body = await response.json();
     throw new ApiError(response.status, body);
   }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { api, BASE_URL } from "./api";
+import { api, CLIENT_API_URL } from "./api";
 import { RegisterRequest, LoginRequest } from "../types/auth";
 
 const getXsrfToken = () =>
@@ -11,7 +11,7 @@ const getXsrfToken = () =>
 
 export const apiClient = {
   register: async (payload: RegisterRequest) => {
-    return await fetch(`${BASE_URL}auth/register`, {
+    return await fetch(`${CLIENT_API_URL}auth/register`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -29,7 +29,7 @@ export const apiClient = {
       if (value !== undefined) params.append(key, String(value));
     });
 
-    return await fetch(`${BASE_URL}login`, {
+    return await fetch(`${CLIENT_API_URL}login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
@@ -43,7 +43,7 @@ export const apiClient = {
   },
 
   logout: async () => {
-    return await fetch(`${BASE_URL}auth/web/logout`, {
+    return await fetch(`${CLIENT_API_URL}auth/web/logout`, {
       method: "POST",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
@@ -55,12 +55,12 @@ export const apiClient = {
   },
 
   get: <T>(endpoint: string): Promise<T> =>
-    api<T>(`${BASE_URL}${endpoint}`, {
+    api<T>(`${CLIENT_API_URL}${endpoint}`, {
       credentials: "include",
     }),
 
   post: async <T>(endpoint: string, body?: unknown): Promise<T> =>
-    api<T>(`${BASE_URL}${endpoint}`, {
+    api<T>(`${CLIENT_API_URL}${endpoint}`, {
       method: "POST",
       body,
       credentials: "include",
@@ -70,7 +70,7 @@ export const apiClient = {
     }),
 
   delete: async <T>(endpoint: string): Promise<T> =>
-    api<T>(`${BASE_URL}${endpoint}`, {
+    api<T>(`${CLIENT_API_URL}${endpoint}`, {
       method: "DELETE",
       credentials: "include",
       headers: {

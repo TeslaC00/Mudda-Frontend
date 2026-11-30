@@ -8,8 +8,39 @@ import {
   CommentPageResponse,
   IssuePageResponse,
   MappedIssuePageResponse,
+  CommentData,
+  IssueDetailData,
+  IssueDetailDTO
 } from "./type";
-import { CommentData, IssueDetailData, IssueDetailDTO } from "./type";
+import { MuddaUserInfo } from "../context/user-context";
+import { ApiError } from "../lib/api-error";
+
+export async function getInitialUser(): Promise<MuddaUserInfo> {
+  // TODO: update with more user info
+  const guestUser: MuddaUserInfo = {
+    username: "GUEST",
+    profileImage: "/guest-avatar.svg",
+    role: "GUEST",
+  };
+
+  try {
+    const response = await apiServer.get<{ username: string }>(
+      "api/v1/account/me",
+    );
+    return {
+      username: response.username,
+      profileImage: "",
+      role: "CITIZEN",
+    };
+  } catch (error) {
+    if (error instanceof ApiError) {
+      if (error.status === 401) return guestUser;
+    }
+
+    console.error("Failed to fetch initial user", error);
+    return guestUser;
+  }
+}
 
 export async function getIssueFeed(): Promise<MappedIssuePageResponse> {
   try {

@@ -29,7 +29,7 @@ export default async function Feed() {
           </div>
         </div>
 
-        {/* 2. Post Input (Restored Buttons) */}
+        {/* 2. Post Input */}
         <div className="p-4 border-b border-slate-200 bg-white">
           <div className="flex gap-3">
             <div className="w-10 h-10 bg-slate-200 rounded-full shrink-0" />
