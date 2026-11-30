@@ -11,12 +11,6 @@
 
 ### Doing(2)
 
-- [] Task#9
-    - Title: Avatar failing when split on undefined
-    - Observed: Got nextjs error that avatar wrapper cannot read properties of undefined reading 'split'
-    - Action: Fix the error and make frontend load properly for risky values
-    - Done when: When frontend not crashes when feed data is inconsistent
-
 - [] Task#11
     - Title: App API objects not match backend
     - Observed: App gets error due to inconsistent API objects
@@ -97,4 +91,29 @@
     - Action: Add loading spinner when fetching issues
     - Done when: Feed shows loading spinner when issues are not loaded
 
+- [] Task#13
+    - Title: Unable to fetch single issue
+    - Observed: Single issue page not visible gives unable to connect error
+    - Action: Fix connection with backend and load single issue data
+    - Done when: Clicking each issue should show its own page
+
+- [] Task#14
+    - Title: Issue card shows comment input only 
+    - Observed: Issue card upvote, edit, delete and other button do not interact
+    - Action: Fix the interaction or show coming soon
+    - Done when: User can ineract or get feedback
+
+- [] Task#15
+    - Title: Show top comments on feed page cards
+    - Observed: Feed page cards show comment input but no Top comment
+    - Action: Show top comments on feed page cards
+    - Done when: Top comments visible on feed page cards
+
 ### Done
+
+- [x] Task#9
+    - Title: Avatar failing when split on undefined
+    - Observed: Got nextjs error that avatar wrapper cannot read properties of undefined reading 'split'
+    - Action: Fix the error and make frontend load properly for risky values
+    - Done when: When frontend not crashes when feed data is inconsistent
+

@@ -2,8 +2,8 @@ import { CardHeader, CardTitle } from "@/components/ui/card";
 import TimeAgo from "@/app/components/time-ago";
 import { AlertTriangle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import AvatarWrapper from "../avatar-wrapper";
 import { IssueCardProps } from "@/app/feed/type";
+import UserAvatarWrapper from "@/app/components/user-avatar-wrapper";
 
 export default function IssueCardHeader({
   authorId,
@@ -19,7 +19,7 @@ export default function IssueCardHeader({
   return (
     <CardHeader className="flex justify-between relative z-10">
       <div id="card-user-info" className="flex gap-3" data-author-id={authorId}>
-        <AvatarWrapper
+        <UserAvatarWrapper
           name={authorName}
           size="lg"
           src={authorImageUrl || undefined}

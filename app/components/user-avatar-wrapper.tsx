@@ -8,11 +8,15 @@ export default function UserAvatarWrapper({
 }: {
   size?: "sm" | "lg" | "default";
 }) {
-  const { user } = useUser();
+  const { user, isLoading, isError } = useUser();
 
-  if (!user)
-    return <AvatarWrapper name="Guest" src="https://github.com/shadcn.png" />;
+  if (isLoading)
+    return <AvatarWrapper name="..." size={size} />;
 
-  return <AvatarWrapper name={user.username} size={size} />;
+  if (isError || !user)
+    return <AvatarWrapper name="Guest" src="https://github.com/shadcn.png" size={size} />;
+
+  const username = typeof user.username === "string" && user.username.trim() ? user.username : "UNKNOWN";
+  return <AvatarWrapper name={username} size={size} />;
   // TODO: add image and roles
 }

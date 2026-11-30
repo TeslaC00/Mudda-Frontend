@@ -1,6 +1,6 @@
 "use client";
 
-import AvatarWrapper from "../avatar-wrapper";
+import UserAvatarWrapper from "@/app/components/user-avatar-wrapper";
 import { useState } from "react";
 import { Collapsible, CollapsibleContent } from "@/components/ui/collapsible";
 import { CommentInput } from "./comment-input";
@@ -28,7 +28,7 @@ export default function CommentItem({
 
   return (
     <div className="flex gap-3 py-2">
-      <AvatarWrapper name="Tesla C00" />
+      <UserAvatarWrapper name="Tesla C00" />
       <div className="flex-1">
         {/* Header */}
         <CommentHeader authorName={authorName} createdAt={createdAt} />
