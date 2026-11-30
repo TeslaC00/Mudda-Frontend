@@ -1,0 +1,100 @@
+# Project Tasks
+
+- Total Tasks(10)
+
+### Template
+- [] Task#0
+    - Title: Task Title
+    - Observed: Observation
+    - Action: Action to take
+    - Done when: Completeion
+
+### Doing(2)
+
+- [] Task#9
+    - Title: Avatar failing when split on undefined
+    - Observed: Got nextjs error that avatar wrapper cannot read properties of undefined reading 'split'
+    - Action: Fix the error and make frontend load properly for risky values
+    - Done when: When frontend not crashes when feed data is inconsistent
+
+- [] Task#11
+    - Title: App API objects not match backend
+    - Observed: App gets error due to inconsistent API objects
+    - Action: Fix the endpoints objects and objects
+    - Done when: App does not show any error and loads data as from API
+
+- [] Task#1
+    - Title: API endpoints cannot be accessed
+    - Observed: App unable to access when using correct API
+    - Action: Check and fix why backend endpoints not accessible
+    - Done when: When frontend can load and show data
+
+- [] Task#2
+    - Title: Accessing private resources
+    - Observed: App tries to access private resources with each request
+    - Action: Stop accessing or make public if resources needed and safe
+    - Done when: No logs in backend of private resource access
+
+- [] Task#10
+    - Title: Fix app and do more test and add tasks
+    - Observed: All features cannot be tested yet due to previous error
+    - Action: Fix current bugs and test signin, load feed, search & filer, create post, verify post visible
+    - Done when: When all features are tested and easy bugs are captured in tasks
+
+### Not Done(8)
+
+- [] Task#3
+    - Title: Posting does not work
+    - Observed: User cannot post anything using app form or button don't work
+    - Action: Setup the posting area and test posting API working
+    - Done when: When a signed in user can post an issue with optional images
+
+- [] Task#4
+    - Title: Placeholder left and right sidebar UI elements
+    - Observed: Left and right sidebar UI elements do not do anything when interacted
+    - Action: Make them interactable or show as coming soon
+    - Done when: User get clear feedback when interacts with Left and right sidebar
+
+- [] Task#5
+    - Title: Restrict users from uploading profile image
+    - Observed: Not enough capacity to serve profile images
+    - Action: Fallback and use the username first letter as icon
+    - Done when: User's username first letter shows as image and user not allowed to upload profile image
+
+- [] Task#6
+    - Title: Feed filtering does not work 
+    - Observed: Nearby, Trending, Resolved feed filters do not work
+    - Action: Add filtering in request when fetching feed based on feed filter selected
+    - Done when: When feed filter's based on user selection
+
+- [] Task#7
+    - Title: Search bar does not work
+    - Observed: When user searchs no input taken and no interaction
+    - Action: Working searchbar that fetches filtered feed with search param
+    - Done when: When user can see feed with posts containing their search in title and description
+
+- [] Task#8
+    - Title: Inconsistent theme across app
+    - Observed: Signup and Signin page has different theme compared to rest of app
+    - Action: Change hardcoded colors to themes and quickly changeable colors
+    - Done when: When all pages have consistent theme and theme is easy to change
+
+- [] Task#9
+    - Title: No feedback after signup
+    - Observed: When signed up app says nothing and redirect to signin
+    - Action: Show a proper feedback message
+    - Done when: User gets clean feedback in signup and signin flow
+
+- [] Task#10
+    - Title: Hydration error when closing and re-open feed page
+    - Observed: App shows hydration error when tab closed and re-open
+    - Action: Fix the hydration error
+    - Done when: When the tab is re-open no hydration error
+
+- [] Task#12
+    - Title: Feed loading animation not visible
+    - Observed: When feed loads shows no posts then posts after sometime without loading
+    - Action: Add loading spinner when fetching issues
+    - Done when: Feed shows loading spinner when issues are not loaded
+
+### Done
