@@ -3,6 +3,7 @@
 - Total Tasks(10)
 
 ### Template
+
 - [] Task#0
     - Title: Task Title
     - Observed: Observation
@@ -50,7 +51,7 @@
     - Done when: User's username first letter shows as image and user not allowed to upload profile image
 
 - [] Task#6
-    - Title: Feed filtering does not work 
+    - Title: Feed filtering does not work
     - Observed: Nearby, Trending, Resolved feed filters do not work
     - Action: Add filtering in request when fetching feed based on feed filter selected
     - Done when: When feed filter's based on user selection
@@ -92,7 +93,7 @@
     - Done when: Clicking each issue should show its own page
 
 - [] Task#14
-    - Title: Issue card shows comment input only 
+    - Title: Issue card shows comment input only
     - Observed: Issue card upvote, edit, delete and other button do not interact
     - Action: Fix the interaction or show coming soon
     - Done when: User can ineract or get feedback
@@ -102,6 +103,36 @@
     - Observed: Feed page cards show comment input but no Top comment
     - Action: Show top comments on feed page cards
     - Done when: Top comments visible on feed page cards
+
+- [] Task#16
+    - Title: UI breaks when screen size shirnks
+    - Observed: Sidebar and issue card footer text overlaps
+    - Action: Collapse the sidebar and truncate issue card footer text
+    - Done when: When screen size is too low UI still visible
+
+- [] Task#17
+    - Title: Minimise API data size
+    - Observed: Too much complex entites and data transfer when unused
+    - Action: Simply API objects to transfer needed compact data
+    - Done when: All fields in API are meaningful and useful
+
+- [] Task#18
+    - Title: Issue Feed has duplicate ID
+    - Observed: When more feed loads get Issue ID duplicate error
+    - Action: Fix ID generation and mapping make sure it is not duplicate
+    - Done when: Issue Feed ID are unique
+
+- [] Task#19
+    - Title: Issue Media URL CDN does not exist
+    - Observed: Fails to fetch images from media url
+    - Action: Remove CDN images in dataset
+    - Done when: All Issue media images fetched without issues
+
+- [] Task#20
+    - Title: 401 Error when logged out
+    - Observed: When user in Guest mode Error icon shows error even if app functional
+    - Action: Resolve error or remove its generation
+    - Done when: No error when user is logged out
 
 ### Done
 

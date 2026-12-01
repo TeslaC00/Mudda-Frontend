@@ -1,149 +1,189 @@
 //#region Feed types
 
+export enum IsssueCategory {
+    Infrastructure = "INF",
+    Sanitation = "SAN",
+    Electricity = "ELE",
+}
+
+export enum IssueStatus {
+    OPEN = "OPEN", // Issues after verification posted and public for other people to see
+    PENDING = "PENDING", // After creating issues they wait for verification before posting
+    RESOLVED = "RESOLVED", // Issues resolved according to authorities
+    CLOSED = "CLOSED", // Issues closed after verifying from author
+}
+
 export interface IssueFeedDTO {
-  id: number;
-  title: string;
-  status: "OPEN" | "PENDING" | "RESOLVED" | "CLOSED";
-  vote_count: number;
-  media_urls: string[];
-  created_at: string;
-  author_id: number;
-  author_name: string;
-  author_image_url: string | null;
-  has_user_voted: boolean;
-  can_user_vote: boolean;
+    id: number;
+    title: string;
+    status: IssueStatus;
+    voteCount: number;
+    mediaUrls: string[];
+    createdAt: string;
+    // Author
+    userId: number;
+    userName: string;
+    profileImageUrl: string;
+    // FLAGS
+    hasVoted: boolean;
+    canVote: boolean;
 }
 
 export interface Page {
-  number: number;
-  size: number;
-  totalElements: number;
-  totalPages: number;
+    number: number;
+    size: number;
+    totalElements: number;
+    totalPages: number;
 }
 
 export interface IssuePageResponse {
-  content: IssueFeedDTO[];
-  page: Page;
-}
-
-export interface MappedIssuePageResponse {
-  content: IssueCardProps[];
-  page: Page;
+    content: IssueFeedDTO[];
+    page: Page;
 }
 
 export interface IssueCardProps {
-  // Core Content
-  title: string;
-  desc: string;
-  category: string;
+    // Core Content
+    title: string;
+    desc: string;
+    category: IsssueCategory;
 
-  // Metadata
-  id: number;
-  authorId: number;
-  authorName: string;
-  authorImageUrl: string | null;
-  createdAt: string;
-  status: "OPEN" | "PENDING" | "RESOLVED" | "CLOSED";
-  isResolved: boolean; // TODO: remove this
-  severity: string | number;
+    // Metadata
+    id: number;
+    authorId: number;
+    authorName: string;
+    authorImageUrl: string | null;
+    createdAt: string;
+    status: IssueStatus;
+    isResolved: boolean; // TODO: remove this
+    severity: string | number;
 
-  // Metrics
-  votes: number;
-  comments: number;
+    // Metrics
+    votes: number;
+    comments: number;
 
-  // Context
-  images: string[];
-  address: string;
-  hasVoted: boolean;
-  canVote: boolean;
-  following: boolean; // TODO: add to backend API
+    // Context
+    images: string[];
+    address: string;
+    hasVoted: boolean;
+    canVote: boolean;
+    following: boolean; // TODO: add to backend API
 
-  // Actions
-  onCommentClick?: () => void; // TODO: remove this
-  isDetail?: boolean; // TODO: remove this
-  // TODO: inject issue detail dto props
+    // Actions
+    onCommentClick?: () => void; // TODO: remove this
+    isDetail?: boolean; // TODO: remove this
+    // TODO: inject issue detail dto props
+}
+
+export interface MappedIssuePageResponse {
+    content: IssueCardProps[];
+    page: Page;
 }
 
 //#endregion
 
 //#region Feed/[id] types
 
-export interface IssueDetailDTO extends IssueFeedDTO {
-  description: string;
-  locationSummary: {
+export interface IssueDetailDTO {
+    id: number;
+    title: string;
+    description: string;
+    status: IssueStatus;
+    category: IsssueCategory;
+    mediaUrls: string[];
+    // Location
     city: string;
     state: string;
-  };
-  category: string;
-  severity_score: number;
-  updated_at: string;
-  can_user_comment: boolean;
-  can_user_edit: boolean;
-  can_user_delete: boolean;
+    coordinate: {
+        longitude: number;
+        latitude: number;
+    };
+    // Metadata
+    voteCount: number;
+    commentCount: number;
+    severityScore: number;
+    createdAt: string;
+    updatedAt: string;
+    // Author
+    userId: number;
+    userName: string;
+    profileImageUrl: string;
+    // FLAGS
+    hasVoted: boolean;
+    canVote: boolean;
+    canComment: boolean;
+    canEdit: boolean;
+    canDelete: boolean;
 }
 
 export interface IssueDetailData extends IssueCardProps {
-  // TODO: Not used
-  canComment: boolean;
-  canEdit: boolean;
-  canDelete: boolean;
-  updatedAt: string;
+    // TODO: Not used
+    canComment: boolean;
+    canEdit: boolean;
+    canDelete: boolean;
+    updatedAt: string;
 }
 
 export interface CommentPageResponse {
-  content: CommentDTO[];
-  page: Page;
+    content: CommentDTO[];
+    page: Page;
 }
 
 export interface CommentDTO {
-  comment_id: number;
-  text: string;
-  author_id: number; // TODO: not utilized
-  issue_id: number; // TODO: not utilized
-  like_count: number;
-  reply_count: number;
-  created_at: string;
-  has_user_liked: boolean;
-  can_user_like: boolean;
-  can_user_update: boolean;
-  can_user_delete: boolean;
+    id: number;
+    text: string;
+    issueId: number; // TODO: not utilized
+    parentId: number;
+    likeCount: number;
+    replyCount: number;
+    createdAt: string;
+    userid: number; // TODO: not utilized
+    username: string;
+    profileImage: string;
+    hasLiked: boolean;
+    canLike: boolean;
+    canUpdate: boolean;
+    canDelete: boolean;
 }
 
 export interface CommentData {
-  id: number;
-  authorName: string;
-  createdAt: string;
-  content: string;
-  likeCount: number;
-  replyCount: number;
-  replies: CommentData[];
-  hasLiked: boolean;
-  canLike: boolean;
-  canUpdate: boolean;
-  canDelete: boolean;
+    id: number;
+    authorName: string;
+    createdAt: string;
+    content: string;
+    likeCount: number;
+    replyCount: number;
+    // replies: CommentData[];
+    hasLiked: boolean;
+    canLike: boolean;
+    canUpdate: boolean;
+    canDelete: boolean;
 }
 
 export interface MappedCommentPageResponse {
-  content: CommentData[];
-  page: Page;
+    content: CommentData[];
+    page: Page;
 }
 
 export interface ReplyDTO {
-  reply_id: number;
-  text: string;
-  author_id: number;
-  comment_id: number;
-  like_count: number;
-  created_at: string;
-  has_user_liked: boolean;
-  can_user_like: boolean;
-  can_user_update: boolean;
-  can_user_delete: boolean;
+    id: number; // replyId
+    text: string;
+    issueId: number; // TODO: not utilized
+    parentId: number; // commentId
+    likeCount: number;
+    replyCount: number;
+    createdAt: string;
+    userid: number; // TODO: not utilized
+    username: string;
+    profileImage: string;
+    hasLiked: boolean;
+    canLike: boolean;
+    canUpdate: boolean;
+    canDelete: boolean;
 }
 
 export interface ReplyPageResponse {
-  content: ReplyDTO[];
-  page: Page;
+    content: ReplyDTO[];
+    page: Page;
 }
 
 //#endregion

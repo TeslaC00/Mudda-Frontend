@@ -39,7 +39,7 @@ export default function IssueCardHeader({
                         />
                         <span>•</span>
                         <Badge variant="ghost" className="rounded-sm bg-accent">
-                            <span>{category}</span>
+                            <span>{category.label}</span>
                         </Badge>
                     </div>
                 </div>
