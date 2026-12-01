@@ -1,51 +1,65 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
+import { apiClient } from "../lib/api-client";
+// import { ApiError } from "../lib/api-error";
 
 export type MuddaUserInfo = {
-  username: string;
-  profileImage: string;
-  role: "CITIZEN" | "GOVERNMENT" | "CREATOR" | "GUEST";
+    username: string;
+    profileImageUrl: string;
+    role: "CITIZEN" | "GOVERNMENT" | "CREATOR" | "GUEST";
 };
 
 interface UserContextType {
-  user: MuddaUserInfo | null;
-  logout: () => void;
+    user: MuddaUserInfo;
+    isLoading: boolean;
+    logout: () => void;
 }
 
-export interface UserProviderProps {
-  user: MuddaUserInfo;
-  children: React.ReactNode;
-}
-
-const GUEST_USER: MuddaUserInfo = {
-  username: "GUEST",
-  profileImage: "/guest-avatar.svg",
-  role: "GUEST",
+export const GUEST_USER: MuddaUserInfo = {
+    username: "GUEST",
+    // profileImageUrl: "/guest-avatar.svg",
+    profileImageUrl: "https://github.com/shadcn.png",
+    role: "GUEST",
 };
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
 
-export function UserProvider(props: UserProviderProps) {
-  const [user, setUser] = useState<MuddaUserInfo | null>(props.user);
+export function UserProvider({ children }: { children: React.ReactNode }) {
+    const [user, setUser] = useState<MuddaUserInfo>(GUEST_USER);
+    const [isLoading, setIsLoading] = useState(true);
 
-  const logout = () => setUser(null);
+    useEffect(() => {
+        async function loadUser() {
+            try {
+                const data: MuddaUserInfo =
+                    await apiClient.get<MuddaUserInfo>("api/v1/account/me");
+                setUser(data);
+            } catch (error) {
+                // if (error instanceof ApiError) {
+                //     if (error.status === 401) setUser(GUEST_USER);
+                // }
+                console.error("Failed to fetch initial user", error);
+            } finally {
+                setIsLoading(false);
+            }
+        }
+        loadUser();
+    }, []);
 
-  return (
-    <UserContext.Provider value={{ user, logout }}>
-      {props.children}
-    </UserContext.Provider>
-  );
+    const logout = () => setUser(GUEST_USER);
+
+    return (
+        <UserContext.Provider value={{ user, isLoading, logout }}>
+            {children}
+        </UserContext.Provider>
+    );
 }
 
 export const useUser = () => {
-  const context = useContext(UserContext);
-  if (context === undefined)
-    throw new Error("useUser must be used within UserProvider");
+    const context = useContext(UserContext);
+    if (context === undefined)
+        throw new Error("useUser must be used within UserProvider");
 
-  const user = context.user ?? GUEST_USER;
-  return {
-    user,
-    logout: context.logout,
-  };
+    return context;
 };

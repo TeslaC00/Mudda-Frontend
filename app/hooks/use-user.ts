@@ -10,7 +10,13 @@ export function useUser() {
       revalidateOnFocus: false,
       refreshInterval: 60000, // 1 minute
     },
-  );
+    );
+
+  // const GUEST_USER: MuddaUserInfo = {
+  //   username: "GUEST",
+  //   profileImage: "/guest-avatar.svg",
+  //   role: "GUEST",
+  // };
 
   return {
     user: data,

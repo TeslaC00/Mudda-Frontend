@@ -1,198 +1,169 @@
 import { apiServer } from "../lib/api-server";
 import {
-  adaptCommentDTO,
-  adaptIssueDetailDTO,
-  adaptIssueFeedDTO,
+    adaptCommentDTO,
+    adaptIssueDetailDTO,
+    adaptIssueFeedDTO,
 } from "./adapter";
 import {
-  CommentPageResponse,
-  IssuePageResponse,
-  MappedIssuePageResponse,
-  CommentData,
-  IssueDetailData,
-  IssueDetailDTO
+    CommentPageResponse,
+    IssuePageResponse,
+    MappedIssuePageResponse,
+    CommentData,
+    IssueDetailData,
+    IssueDetailDTO,
 } from "./type";
-import { MuddaUserInfo } from "../context/user-context";
-import { ApiError } from "../lib/api-error";
-
-export async function getInitialUser(): Promise<MuddaUserInfo> {
-  // TODO: update with more user info
-  const guestUser: MuddaUserInfo = {
-    username: "GUEST",
-    profileImage: "/guest-avatar.svg",
-    role: "GUEST",
-  };
-
-  try {
-    const response = await apiServer.get<{ username: string }>(
-      "api/v1/account/me",
-    );
-    return {
-      username: response.username,
-      profileImage: "",
-      role: "CITIZEN",
-    };
-  } catch (error) {
-    if (error instanceof ApiError) {
-      if (error.status === 401) return guestUser;
-    }
-
-    console.error("Failed to fetch initial user", error);
-    return guestUser;
-  }
-}
 
 export async function getIssueFeed(): Promise<MappedIssuePageResponse> {
-  try {
-    const data = await apiServer.get<IssuePageResponse>("api/v1/issues");
+    try {
+        const data = await apiServer.get<IssuePageResponse>("api/v1/issues");
 
-    return {
-      page: data.page,
-      content: data.content.map(adaptIssueFeedDTO),
-    };
-  } catch (error) {
-    console.error("Error fetching feed:", error);
-    return {
-      page: {
-        number: 0,
-        size: 0,
-        totalElements: 0,
-        totalPages: 0,
-      },
-      content: [],
-    };
-  }
+        return {
+            page: data.page,
+            content: data.content.map(adaptIssueFeedDTO),
+        };
+    } catch (error) {
+        console.error("Error fetching feed:", error);
+        return {
+            page: {
+                number: 0,
+                size: 0,
+                totalElements: 0,
+                totalPages: 0,
+            },
+            content: [],
+        };
+    }
 }
 
 export async function getIssueById(issueId: number): Promise<IssueDetailData> {
-  try {
-    const data = await apiServer.get<IssueDetailDTO>(
-      `api/v1/issues/${issueId}`,
-    );
-    return adaptIssueDetailDTO(data);
-  } catch (error) {
-    console.error(`Error fetching issue ${issueId}:`, error);
-    throw error;
-  }
+    try {
+        const data = await apiServer.get<IssueDetailDTO>(
+            `api/v1/issues/${issueId}`,
+        );
+        return adaptIssueDetailDTO(data);
+    } catch (error) {
+        console.error(`Error fetching issue ${issueId}:`, error);
+        throw error;
+    }
 }
 
 // TODO: unify comments and replies response types
 export async function getCommentsByIssueId(
-  issueId: number,
+    issueId: number,
 ): Promise<CommentData[]> {
-  try {
-    const data = await apiServer.get<CommentPageResponse>(
-      `api/v1/issues/${issueId}/comments`,
-    );
-    return data.content.map(adaptCommentDTO);
-  } catch (error) {
-    console.error(`Error fetching comments for issue ${issueId}:`, error);
-    throw error;
-  }
+    try {
+        const data = await apiServer.get<CommentPageResponse>(
+            `api/v1/issues/${issueId}/comments`,
+        );
+        return data.content.map(adaptCommentDTO);
+    } catch (error) {
+        console.error(`Error fetching comments for issue ${issueId}:`, error);
+        throw error;
+    }
 }
 
 export async function getIssueUpdatesByIdMock(issueId: number): Promise<any> {
-  return [
-    {
-      id: 1,
-      title: "Official Site Inspection",
-      desc: "An engineer from the PWD visited the site this morning. They have marked the area with yellow tape.",
-      date: "Yesterday",
-      type: "official",
-      author: "PWD Engineer",
-      likes: 45,
-      isMajor: true,
-      images: [
-        "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=1000",
-      ],
-      comments: [
+    return [
         {
-          id: 1,
-          authorName: "Resident A",
-          content: "I saw them, they left at 2 PM.",
-          createdAt: "1h",
-          likes: 2,
-          replies: [
-            {
-              id: 2,
-              authorName: "Arjun Singh",
-              content: "Thanks! Please share it.",
-              createdAt: "4h ago",
-              likes: 1,
-            },
-          ],
+            id: 1,
+            title: "Official Site Inspection",
+            desc: "An engineer from the PWD visited the site this morning. They have marked the area with yellow tape.",
+            date: "Yesterday",
+            type: "official",
+            author: "PWD Engineer",
+            likes: 45,
+            isMajor: true,
+            images: [
+                "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=1000",
+            ],
+            comments: [
+                {
+                    id: 1,
+                    authorName: "Resident A",
+                    content: "I saw them, they left at 2 PM.",
+                    createdAt: "1h",
+                    likes: 2,
+                    replies: [
+                        {
+                            id: 2,
+                            authorName: "Arjun Singh",
+                            content: "Thanks! Please share it.",
+                            createdAt: "4h ago",
+                            likes: 1,
+                        },
+                    ],
+                },
+                {
+                    id: 3,
+                    authorName: "Official Rep",
+                    content: "We will return tomorrow with more equipment.",
+                    createdAt: "30m",
+                    likes: 5,
+                    replies: [],
+                },
+                {
+                    id: 4,
+                    authorName: "Resident A",
+                    content: "I saw them, they left at 2 PM.",
+                    createdAt: "1h",
+                    likes: 2,
+                    replies: [
+                        {
+                            id: 5,
+                            authorName: "Arjun Singh",
+                            content: "Thanks! Please share it.",
+                            createdAt: "4h ago",
+                            likes: 1,
+                        },
+                    ],
+                },
+                {
+                    id: 6,
+                    authorName: "Official Rep",
+                    content: "We will return tomorrow with more equipment.",
+                    createdAt: "30m",
+                    likes: 5,
+                    replies: [],
+                },
+                {
+                    id: 7,
+                    authorName: "Resident A",
+                    content: "I saw them, they left at 2 PM.",
+                    createdAt: "1h",
+                    likes: 2,
+                    replies: [
+                        {
+                            id: 8,
+                            authorName: "Arjun Singh",
+                            content: "Thanks! Please share it.",
+                            createdAt: "4h ago",
+                            likes: 1,
+                        },
+                    ],
+                },
+                {
+                    id: 9,
+                    authorName: "Official Rep",
+                    content: "We will return tomorrow with more equipment.",
+                    createdAt: "30m",
+                    likes: 5,
+                    replies: [],
+                },
+            ],
         },
         {
-          id: 3,
-          authorName: "Official Rep",
-          content: "We will return tomorrow with more equipment.",
-          createdAt: "30m",
-          likes: 5,
-          replies: [],
+            id: 10,
+            title: "Reality Check: No Work Yet",
+            desc: "It has been 24 hours since the inspection, but no machinery has arrived yet. Traffic is still bad.",
+            date: "2 hours ago",
+            type: "citizen",
+            author: "Ravi Kumar",
+            likes: 12,
+            isMajor: false,
+            images: [
+                "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=1000",
+                "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=1000",
+            ],
         },
-        {
-          id: 4,
-          authorName: "Resident A",
-          content: "I saw them, they left at 2 PM.",
-          createdAt: "1h",
-          likes: 2,
-          replies: [
-            {
-              id: 5,
-              authorName: "Arjun Singh",
-              content: "Thanks! Please share it.",
-              createdAt: "4h ago",
-              likes: 1,
-            },
-          ],
-        },
-        {
-          id: 6,
-          authorName: "Official Rep",
-          content: "We will return tomorrow with more equipment.",
-          createdAt: "30m",
-          likes: 5,
-          replies: [],
-        },
-        {
-          id: 7,
-          authorName: "Resident A",
-          content: "I saw them, they left at 2 PM.",
-          createdAt: "1h",
-          likes: 2,
-          replies: [
-            {
-              id: 8,
-              authorName: "Arjun Singh",
-              content: "Thanks! Please share it.",
-              createdAt: "4h ago",
-              likes: 1,
-            },
-          ],
-        },
-        {
-          id: 9,
-          authorName: "Official Rep",
-          content: "We will return tomorrow with more equipment.",
-          createdAt: "30m",
-          likes: 5,
-          replies: [],
-        },
-      ],
-    },
-    {
-      id: 10,
-      title: "Reality Check: No Work Yet",
-      desc: "It has been 24 hours since the inspection, but no machinery has arrived yet. Traffic is still bad.",
-      date: "2 hours ago",
-      type: "citizen",
-      author: "Ravi Kumar",
-      likes: 12,
-      isMajor: false,
-      images: [
-        "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=1000",
-        "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=1000",
-      ],
-    },
-  ];
+    ];
 }
