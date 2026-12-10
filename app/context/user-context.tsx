@@ -44,7 +44,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
                 setIsLoading(false);
             }
         }
-        loadUser();
+        // loadUser();
     }, []);
 
     const logout = () => setUser(GUEST_USER);

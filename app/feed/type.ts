@@ -30,9 +30,9 @@ export interface IssueFeedDTO {
 }
 
 export interface Page {
-    number: number;
-    size: number;
-    totalElements: number;
+    number: number; // page index
+    size: number; // max item count per page
+    totalElements: number; // total items from query
     totalPages: number;
 }
 

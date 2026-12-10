@@ -154,11 +154,10 @@ export default async function Feed() {
 function TabButton({ text, active }: any) {
   return (
     <div
-      className={`flex-1 text-center py-3 cursor-pointer relative text-sm font-medium transition ${
-        active
-          ? "text-blue-600"
-          : "text-slate-500 hover:text-slate-800 hover:bg-slate-200/50 rounded-lg"
-      }`}
+      className={`flex-1 text-center py-3 cursor-pointer relative text-sm font-medium transition ${active
+        ? "text-blue-600"
+        : "text-slate-500 hover:text-slate-800 hover:bg-slate-200/50 rounded-lg"
+        }`}
     >
       {text}
       {active && (
@@ -197,11 +196,10 @@ function TopCitizen({ rank, name, points, highlight }: any) {
     >
       <div className="flex items-center gap-3">
         <span
-          className={`w-6 h-6 flex items-center justify-center text-xs font-bold rounded-full ${
-            rank === "1"
-              ? "bg-yellow-100 text-yellow-700"
-              : "bg-slate-100 text-slate-500"
-          }`}
+          className={`w-6 h-6 flex items-center justify-center text-xs font-bold rounded-full ${rank === "1"
+            ? "bg-yellow-100 text-yellow-700"
+            : "bg-slate-100 text-slate-500"
+            }`}
         >
           {rank}
         </span>

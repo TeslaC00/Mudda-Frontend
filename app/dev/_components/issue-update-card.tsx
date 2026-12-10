@@ -96,8 +96,7 @@ export default function NewIssueUpdateCard({ update }: any) {
         data-[state=closed]:animate-accordion-up"
         >
           <CommentFeed
-            parentId={update.id}
-            type="comments"
+            issueId={update.id}
             initialComments={update.comments}
           />
         </CollapsibleContent>

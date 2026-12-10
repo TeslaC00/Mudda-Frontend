@@ -2,6 +2,9 @@ import useSWR from "swr";
 import { apiClient } from "@/app/lib/api-client";
 import { AccountInfo } from "../types/user";
 
+/**
+ * @deprecated Use 'user-context' instead
+ */
 export function useUser() {
   const { data, error, mutate, isLoading } = useSWR(
     "api/v1/account/me",

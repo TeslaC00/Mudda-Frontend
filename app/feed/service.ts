@@ -1,4 +1,5 @@
 import { apiServer } from "../lib/api-server";
+import { mockIssueCards, mockIssueDetail, mockComments, mockIssuePage } from "../lib/mocks";
 import {
     adaptCommentDTO,
     adaptIssueDetailDTO,
@@ -10,10 +11,11 @@ import {
     MappedIssuePageResponse,
     CommentData,
     IssueDetailData,
-    IssueDetailDTO,
+    IssueDetailDTO
 } from "./type";
 
 export async function getIssueFeed(): Promise<MappedIssuePageResponse> {
+    return mockIssuePage;
     try {
         const data = await apiServer.get<IssuePageResponse>("api/v1/issues");
 
@@ -36,6 +38,7 @@ export async function getIssueFeed(): Promise<MappedIssuePageResponse> {
 }
 
 export async function getIssueById(issueId: number): Promise<IssueDetailData> {
+    return mockIssueDetail;
     try {
         const data = await apiServer.get<IssueDetailDTO>(
             `api/v1/issues/${issueId}`,
@@ -52,6 +55,7 @@ export async function getCommentsByIssueId(
     issueId: number,
 ): Promise<CommentData[]> {
     try {
+        return mockComments;
         const data = await apiServer.get<CommentPageResponse>(
             `api/v1/issues/${issueId}/comments`,
         );
