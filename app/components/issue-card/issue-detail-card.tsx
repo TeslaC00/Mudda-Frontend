@@ -31,7 +31,7 @@ export default function IssueDetailCard(props: IssueCardProps) {
           data-[state=closed]:animate-accordion-up"
         >
           <CommentInput />
-          <CommentFeed issueId={props.id} pageSize={3} />
+          <CommentFeed issueId={props.id} pageSize={5} />
         </CollapsibleContent>
       </Collapsible>
     </Card>

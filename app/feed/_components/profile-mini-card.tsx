@@ -15,10 +15,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import CurrentUserAvatar from "@/app/components/current-user-avatar";
 
-interface MenuContentProps {
-    onLogout: () => Promise<void>;
-}
-
 export default function ProfileMiniCard() {
     const { user, logout } = useUser();
     const router = useRouter();
@@ -43,11 +39,6 @@ export default function ProfileMiniCard() {
     return (
         <div className="flex items-center gap-3 p-2 hover:bg-slate-200 rounded-xl transition-all duration-200 group w-full">
             <CurrentUserAvatar size="lg" />
-            {/*<div
-                className="h-12 w-12 rounded-full bg-slate-300"
-                aria-hidden="true"
-            />*/}
-
             <div className="flex-1 min-w-0 leading-tight">
                 <p className="text-sm font-semibold text-slate-900 truncate">
                     {displayName}
@@ -84,7 +75,7 @@ export default function ProfileMiniCard() {
     );
 }
 
-function UserMenu({ onLogout }: MenuContentProps) {
+function UserMenu({ onLogout }: { onLogout: () => Promise<void> }) {
     return (
         <>
             <DropdownMenuItem asChild className="cursor-pointer gap-2 py-2">

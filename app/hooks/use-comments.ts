@@ -3,6 +3,7 @@ import { adaptCommentDTO } from "../feed/adapter";
 import { MappedCommentPageResponse, CommentPageResponse } from "../feed/type";
 import { apiClient } from "../lib/api-client";
 import { mockComments } from "../lib/mocks";
+import { PROFILE } from "../lib/api";
 
 const commentFetcher = async ([issueId, params]: [number, string,]): Promise<MappedCommentPageResponse> => {
     const fullUrl = `api/v1/issues/${issueId}/comments?${params}`;
@@ -18,8 +19,7 @@ export default function useCommentsInfinite(
     issueId: number,
     pageSize: number,
     initialComments?: MappedCommentPageResponse) {
-
-    return { comments: mockComments, error: false, isLoading: false, isValidating: false, hasMore: false, loadMore: () => { } }
+    if (PROFILE === "dev") return { comments: mockComments, error: false, isLoading: false, isValidating: false, hasMore: false, loadMore: () => { } }
     // TODO: show top comment on feed
     const getKey = (
         pageIndex: number,

@@ -1,9 +1,9 @@
 //#region Feed types
 
 export enum IsssueCategory {
-    Infrastructure = "INF",
-    Sanitation = "SAN",
-    Electricity = "ELE",
+    Infrastructure = "Infrastructure",
+    Sanitation = "Sanitation",
+    Electricity = "Electricity",
 }
 
 export enum IssueStatus {
@@ -11,6 +11,13 @@ export enum IssueStatus {
     PENDING = "PENDING", // After creating issues they wait for verification before posting
     RESOLVED = "RESOLVED", // Issues resolved according to authorities
     CLOSED = "CLOSED", // Issues closed after verifying from author
+}
+
+export interface Page {
+    number: number; // page index
+    size: number; // max item count per page
+    totalElements: number; // total items from query
+    totalPages: number;
 }
 
 export interface IssueFeedDTO {
@@ -27,13 +34,6 @@ export interface IssueFeedDTO {
     // FLAGS
     hasVoted: boolean;
     canVote: boolean;
-}
-
-export interface Page {
-    number: number; // page index
-    size: number; // max item count per page
-    totalElements: number; // total items from query
-    totalPages: number;
 }
 
 export interface IssuePageResponse {

@@ -11,16 +11,6 @@ export default function FeedStream({ initialFeed }: { initialFeed: MappedIssuePa
 
   const { issues, error, isLoading, isValidating, hasMore, loadMore } = useIssuesInfinite(initialFeed);
 
-  // const allIssues = data ? data.flatMap((dataPage) => dataPage.content) : [];
-
-  // const isEmpty = data?.[0]?.content.length === 0;
-  // const isAtLastPage =
-  //   data && data[data.length - 1]?.page.number + 1 >= data[0]?.page.totalPages;
-  // const isReachingEnd = isEmpty || isAtLastPage;
-
-  // const isLoadingMore =
-  //   isLoading || (size > 0 && data && typeof data[size - 1] === "undefined");
-
   if (!issues.length) return <p>No issues found in your area!</p>;
 
   return (

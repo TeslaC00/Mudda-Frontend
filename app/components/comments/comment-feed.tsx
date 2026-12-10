@@ -17,25 +17,6 @@ export default function CommentFeed({
 }) {
     // TODO: show top comment on feed
 
-    // const getKey = (
-    //     pageIndex: number,
-    //     previousPageData: MappedCommentPageResponse | null,
-    // ) => {
-    //     if (
-    //         previousPageData &&
-    //         previousPageData.page.number + 1 >= previousPageData.page.totalPages
-    //     )
-    //         return null;
-    //     return [issueId, `page=${pageIndex}&size=${pageSize}`];
-    // };
-
-    // const { data, size, setSize, isLoading, isValidating } = useSWRInfinite(
-    //     getKey,
-    //     commentFetcher, // TODO: unify comment and reply response
-    //     { fallbackData: [initialComments], revalidateFirstPage: false },
-    //     // TODO: add revalidation time for all fetches
-    // );
-
     const { comments, error, isLoading, isValidating, hasMore, loadMore } = useCommentsInfinite(issueId, pageSize, initialComments);
 
     if (isLoading || isValidating)
@@ -46,19 +27,6 @@ export default function CommentFeed({
                 <Loader2 className="h-4 w-4 animate-spin" />
             </div>
         );
-    // if (isLoading && !data)
-    //     // TODO: adapt using initial data makes isLoading true for start
-    //     return (
-    //         <div className="flex gap-2 text-xs text-muted-foreground pl-4">
-    //             <span>Loading </span>
-    //             <Loader2 className="h-4 w-4 animate-spin" />
-    //         </div>
-    //     );
-
-    // const comments = data ? data.flatMap((page) => page?.content ?? []) : [];
-    // const lastPage = data ? data[data.length - 1] : null;
-    // const hasMore =
-    //     lastPage && lastPage.page.number + 1 < lastPage.page.totalPages;
 
     return (
         <div className="mt-1 px-2 border-slate-200 space-y-6">

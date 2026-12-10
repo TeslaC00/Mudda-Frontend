@@ -2,7 +2,6 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { apiClient } from "../lib/api-client";
-// import { ApiError } from "../lib/api-error";
 
 export type MuddaUserInfo = {
     username: string;
@@ -18,7 +17,6 @@ interface UserContextType {
 
 export const GUEST_USER: MuddaUserInfo = {
     username: "GUEST",
-    // profileImageUrl: "/guest-avatar.svg",
     profileImageUrl: "https://github.com/shadcn.png",
     role: "GUEST",
 };
@@ -36,15 +34,13 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
                     await apiClient.get<MuddaUserInfo>("api/v1/account/me");
                 setUser(data);
             } catch (error) {
-                // if (error instanceof ApiError) {
-                //     if (error.status === 401) setUser(GUEST_USER);
-                // }
                 console.error("Failed to fetch initial user", error);
             } finally {
                 setIsLoading(false);
             }
         }
         // loadUser();
+        setIsLoading(false);
     }, []);
 
     const logout = () => setUser(GUEST_USER);

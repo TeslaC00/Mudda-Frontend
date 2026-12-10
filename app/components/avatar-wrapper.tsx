@@ -23,6 +23,9 @@ export default function AvatarWrapper({
 
     const imageSize = sizeMap[size];
 
+    console.log(`Name: ${name}, Initials: ${initials}`);
+
+
     if (!src) {
         return (
             <Avatar

@@ -8,14 +8,13 @@ import {
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenu,
+  DropdownMenu
 } from "@/components/ui/dropdown-menu";
 import {
   TooltipProvider,
   TooltipTrigger,
   TooltipContent,
-  Tooltip,
+  Tooltip
 } from "@/components/ui/tooltip";
 import {
   TrendingUp,
@@ -23,23 +22,16 @@ import {
   MapPinIcon,
   MoreHorizontal,
   PencilIcon,
-  TrashIcon,
-  BookmarkIcon,
-  FlagIcon,
+  TrashIcon
 } from "lucide-react";
-import { useState } from "react";
 
 export default function IssueCardFooter({
   votes,
   comments,
-  address,
-  following,
-  hasVoted,
-  canVote,
+  address
   // TODO: add canComment and canLikeComment canReplyComment to nested comments
   // TODO: show popover when click like or edit
 }: IssueCardProps) {
-  const [isFollowing, setIsFollowing] = useState(following);
   return (
     <CardFooter className="-ml-2 gap-2 relative z-10 justify-between">
       <div id="footer-btn" className="flex items-center gap-1">
@@ -92,24 +84,6 @@ export default function IssueCardFooter({
           <DropdownMenuItem className="text-red-600 focus:text-red-600 focus:bg-red-50 cursor-pointer">
             <TrashIcon className="text-red-600" />
             <span>Delete</span>
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem
-            className=" text-blue-600 focus:text-blue-600 focus:bg-blue-50 cursor-pointer"
-            onSelect={(e) => {
-              e.preventDefault();
-              setIsFollowing(!isFollowing);
-            }}
-          >
-            <BookmarkIcon
-              className={` text-blue-600 ${isFollowing ? "fill-blue-600" : ""} `}
-            />
-            <span>Follow</span>
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem className="cursor-pointer">
-            <FlagIcon />
-            <span>Report</span>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

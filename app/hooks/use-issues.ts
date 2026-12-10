@@ -3,6 +3,7 @@ import { adaptIssueFeedDTO } from "../feed/adapter";
 import { IssuePageResponse, MappedIssuePageResponse } from "../feed/type";
 import { apiClient } from "../lib/api-client";
 import { mockIssueCards } from "../lib/mocks";
+import { PROFILE } from "../lib/api";
 
 const PAGE_SIZE = 10;
 
@@ -24,7 +25,7 @@ const getKey = (
 };
 
 export function useIssuesInfinite(initialFeed?: MappedIssuePageResponse) {
-    return {
+    if (PROFILE === "dev") return {
         issues: mockIssueCards, error: undefined, isLoading: false, isValidating: false, hasMore: false, loadMore: () => { }
     };
     const { data, error, setSize, isLoading, isValidating } = useSWRInfinite(
@@ -49,9 +50,3 @@ export function useIssuesInfinite(initialFeed?: MappedIssuePageResponse) {
         };
     }
 }
-// const issues = data ? data.flatMap((dataPage) => dataPage?.content) : [];
-// const isEmpty = data?.[0]?.content.length === 0;
-// const isAtLastPage = data && data[data.length - 1]?.page.number + 1 >= data[0]?.page.totalPages;
-// const isReachingEnd = isEmpty || isAtLastPage;
-
-// const isLoadingMore = isLoading || (size > 0 && data && typeof data[size - 1] === "undefined");

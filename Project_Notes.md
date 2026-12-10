@@ -134,6 +134,18 @@
     - Action: Resolve error or remove its generation
     - Done when: No error when user is logged out
 
+- [] Task#21
+    - Title: Add Welcome card
+    - Observed: When user is Guest project can feel confusing
+    - Action: Show a welcome card with description about project and sign up link or use as guest to new Users
+    - Done when: New user sees a welcome card that navigates them to places
+
+- [] Task#22
+    - Title: Add Map View
+    - Observed: Map View does not work
+    - Action: Add Map view page using issue clusters API to show top issues in an area
+    - Done when: Map view provides real insight on issues on a map
+
 ### Done
 
 - [x] Task#9

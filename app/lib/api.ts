@@ -1,8 +1,10 @@
 import { ApiError } from "./api-error";
 
 export const CLIENT_API_URL =
-    process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8080/";
+  process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8080/";
 export const SERVICE_API_URL = process.env.BACKEND_URL || "http://localhost:8080/";
+
+export const PROFILE = process.env.PROFILE || "dev";
 
 export type FetchOptions = {
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";

@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/resizable";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { IssueCardProps, CommentData, IssueDetailData } from "@/app/feed/type";
+import { IssueCardProps, CommentData, IssueDetailData, IsssueCategory, IssueStatus } from "@/app/feed/type";
 
 const mockComments: CommentData[] = [
   {
@@ -18,22 +18,6 @@ const mockComments: CommentData[] = [
       "The traffic department needs to intervene and remove the cattle immediately.",
     likeCount: 12,
     replyCount: 1,
-    replies: [
-      {
-        id: 71,
-        authorName: "Tesla",
-        createdAt: "2026-01-27T18:12:14.248054Z",
-        content:
-          "It's impossible to work from home with constant power cuts every hour.",
-        likeCount: 12,
-        replyCount: 0,
-        replies: [],
-        hasLiked: false,
-        canLike: false,
-        canUpdate: false,
-        canDelete: false,
-      },
-    ],
     hasLiked: false,
     canLike: false,
     canUpdate: false,
@@ -47,7 +31,6 @@ const mockComments: CommentData[] = [
       "It's impossible to work from home with constant power cuts every hour.",
     likeCount: 12,
     replyCount: 0,
-    replies: [],
     hasLiked: false,
     canLike: false,
     canUpdate: false,
@@ -61,7 +44,6 @@ const mockComments: CommentData[] = [
       "It's impossible to work from home with constant power cuts every hour.",
     likeCount: 12,
     replyCount: 0,
-    replies: [],
     hasLiked: false,
     canLike: false,
     canUpdate: false,
@@ -72,7 +54,7 @@ const mockComments: CommentData[] = [
 const mockIssue: IssueCardProps = {
   title: "Official Site Inspection",
   desc: "An engineer from the PWD visited the site this morning. They have marked the area with yellow tape. Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nihil dolores dolore officia, ratione distinctio eius voluptas, velit voluptates doloremque, eum delectus. Neque sapiente eveniet impedit animi repellat voluptas illum ab?",
-  category: "INFRASTRUCTURE",
+  category: IsssueCategory.Infrastructure,
 
   // Metadata
   id: 1,
@@ -80,7 +62,7 @@ const mockIssue: IssueCardProps = {
   authorName: "PWD Engineer",
   authorImageUrl: null,
   createdAt: "2026-01-27T18:12:14.248197Z",
-  status: "OPEN",
+  status: IssueStatus.OPEN,
   isResolved: false,
   severity: 5,
 

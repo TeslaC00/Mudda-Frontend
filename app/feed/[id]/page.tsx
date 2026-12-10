@@ -1,6 +1,4 @@
-import IssueTimeline from "./issue-timeline";
-import { getIssueById, getIssueUpdatesByIdMock } from "../service";
-import IssueSidebar from "./issue-sidebar";
+import { getIssueById } from "../service";
 import BackButton from "@/app/components/back-button";
 import IssueDetailCard from "@/app/components/issue-card/issue-detail-card";
 
@@ -12,10 +10,7 @@ export default async function IssueDetailPage(props: IssueDetailProps) {
   const params = await props.params;
   const id = Number(params.id);
 
-  const [issue, updates] = await Promise.all([
-    getIssueById(id),
-    getIssueUpdatesByIdMock(id),
-  ]);
+  const issue = await getIssueById(id);
   // TODO: remove max-w prop and configure dimensions for resize properly
   // TODO: inject initial comments and updates later for now client fetch
 
@@ -31,13 +26,8 @@ export default async function IssueDetailPage(props: IssueDetailProps) {
 
         <div className="p-4 sm:p-6">
           <IssueDetailCard {...issue} />
-          <IssueTimeline updates={updates} />
         </div>
       </main>
-
-      <aside className="xl:block w-80 sticky top-0 h-screen p-6 overflow-y-auto">
-        <IssueSidebar updates={updates} />
-      </aside>
     </div>
   );
 }
